@@ -1,0 +1,119 @@
+*{
+    box-sizing: border-box;
+  }
+  
+
+  body{
+    margin: 0 ;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif ;
+    font-size: 16px;
+    line-height: 1.5;
+    color: greenyellow;
+    background: #8f9193;
+}
+
+.encabezado p {
+    margin: 4px 0 0;
+    color: white;
+}
+
+.contenido{
+    max-width: 1100px;
+    margin: 4px auto;
+    padding: 24px clamp(12px, 4vw, 32px);
+    display: grid;
+    gap: 24px;
+}
+
+.tarjeta{
+    background: white;
+    border: 1px solid #c6d2e1;
+    border-radius: 12px;
+    padding: clamp(16px, 3vw, 28px);
+}
+
+.tarjeta h2{
+    margin: 0 0 16px;
+    color: rgb(16, 16, 100);
+    font-size: 1.3rem;
+}
+
+.pie{
+    text-align: center;
+    color: black;
+    font-size: 0.85rem;
+    padding: 16px;
+    background: 8px;
+}
+
+.tabla{
+    max-height: 320px;
+    overflow: 0;
+    border: 1px solid orange;
+    border-radius: 8px;
+}
+
+.tabla{
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+}
+
+
+
+
+.tabla caption{
+    caption-side: top;
+    text-align: left;
+    font-weight: 700;
+    color: purple;
+
+}
+
+
+
+.tabla th,
+.tabla td{
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.tabla thead th{
+    position: sticky;
+    top: 0;
+    background: red;
+    color: wheat;
+    font-weight: 600;
+}
+
+
+
+
+.tabla tbody td{
+    border-bottom: 1px solid green;
+
+}
+
+.tabla tbody tr:nth-child(even) {
+    background: rgb(87, 161, 118);
+}   /* cuando se parque el puntero por encima se parque de otro color */
+
+.tabla tbody tr:hover{
+    background: rgb(201, 157, 157);
+}
+
+
+.tabla .num{
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+
+.tabla tfoot td {
+    border-top: 3px double black;
+    background: rgb(219, 206, 231);
+    font-weight: 700;
+    color: aqua;
+}

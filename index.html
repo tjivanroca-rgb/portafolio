@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portafolio profesional de Leandro Romero, desarrollador web front-end en Tarija, Bolivia: perfil, proyectos, tecnologías y contacto.">
+    <meta property="og:title" content="Leandro Romero | Portafolio de desarrollador web">
+    <meta property="og:description" content="Portafolio profesional de Leandro Romero, desarrollador web front-end en Tarija, Bolivia: perfil, proyectos, tecnologías y contacto.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tjivanroca-rgb.github.io/portafolio/img/og.png">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <title>Leandro Romero | Portafolio de desarrollador web</title>
+    <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="vendor/fonts/poppins.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // Temas guardados: Navidad (activa por defecto) y modo oscuro (apagado por defecto)
+        try {
+            var raiz = document.documentElement;
+            if (localStorage.getItem('tema') !== 'formal') { raiz.classList.add('navidad'); }
+            if (localStorage.getItem('modo') === 'oscuro') { raiz.classList.add('oscuro'); raiz.setAttribute('data-bs-theme', 'dark'); }
+        } catch (e) { document.documentElement.classList.add('navidad'); }
+    </script>
+</head>
+<body>
+    <div class="aviso solo-navidad"><i class="fa-solid fa-snowflake"></i> <span id="cuentaNavidad">Felices fiestas</span> <i class="fa-solid fa-snowflake"></i></div>
+
+
+    <!-- ENCABEZADO + MENÚ -->
+    <header class="encabezado">
+        <a class="logo" href="index.html">LR | Portafolio</a>
+        <nav class="menu">
+            <a class="activo" href="index.html">Inicio</a>
+            <a href="index.html#perfil">Perfil</a>
+            <a href="proyectos.html">Proyectos</a>
+            <a href="index.html#tecnologias">Tecnologías</a>
+            <a href="index.html#experiencia">Experiencia</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <a class="btn btn-warning" href="contacto.html"><i class="fa-solid fa-envelope"></i> Contáctame</a>
+        <button type="button" class="btn btn-outline-light btn-sm" id="botonTema" aria-pressed="true" title="Activar o quitar el tema navideño"><i class="fa-solid fa-snowflake"></i> <span>Quitar Navidad</span></button>
+        <button type="button" class="btn btn-outline-light btn-sm" id="botonOscuro" aria-pressed="false" title="Cambiar entre modo claro y oscuro"><i class="fa-solid fa-moon"></i> <span>Modo oscuro</span></button>
+    </header>
+
+    <div class="container mt-4 mb-4">
+        <div class="row g-4">
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <main class="col-lg-9 contenido">
+
+                <!-- Presentación personal -->
+                <section class="row g-4 align-items-center presentacion" id="inicio">
+                    <div class="col-md-4 col-xl-3">
+                        <div class="foto-perfil">
+                            <!-- Para poner tu foto real: cambia img/avatar.svg por tu imagen -->
+                            <img src="img/avatar.svg" alt="Avatar de Leandro">
+                        </div>
+                    </div>
+                    <div class="col-md-8 col-xl-9 text-center text-md-start">
+                        <h1>Hola, soy Leandro Romero</h1>
+                        <p class="cargo">Desarrollador Web Front-End</p>
+                        <p>Diseño y programo sitios web claros, rápidos y adaptables a cualquier pantalla.</p>
+                        <a class="btn btn-primary" href="proyectos.html"><i class="fa-solid fa-folder-open"></i> Ver proyectos</a>
+                        <a class="btn btn-outline-primary" href="CV-Leandro-Romero.pdf" download="CV-Leandro-Romero.pdf"><i class="fa-solid fa-download"></i> Descargar CV</a>
+                    </div>
+                </section>
+
+                <!-- Perfil y habilidades -->
+                <section id="perfil">
+                    <h2><i class="fa-solid fa-user-graduate"></i>Perfil y Habilidades</h2>
+                    <p>Estudiante de Ingeniería en Sistemas, con conocimientos en maquetación, estilos, Bootstrap y diseño adaptable a celulares y computadoras.</p>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="card info h-100"><div class="card-body">
+                                <h3><i class="fa-solid fa-graduation-cap"></i> Formación</h3>
+                                <p>Ingeniería en Sistemas, UPDS Tarija (en curso). Materia destacada: Diseño Web I.</p>
+                            </div></div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card info h-100"><div class="card-body">
+                                <h3><i class="fa-solid fa-laptop-code"></i> Qué hago</h3>
+                                <p>Maquetación con HTML y CSS, diseño adaptable con @media y Bootstrap, y wireframes en Figma.</p>
+                            </div></div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card info h-100"><div class="card-body">
+                                <h3><i class="fa-solid fa-heart"></i> Intereses</h3>
+                                <p>La programación, el diseño web y el fútbol.</p>
+                            </div></div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card info h-100"><div class="card-body">
+                                <h3><i class="fa-solid fa-bullseye"></i> Mi objetivo</h3>
+                                <p>Seguir aprendiendo para crear sitios web profesionales, claros y fáciles de usar.</p>
+                            </div></div>
+                        </div>
+                    </div>
+
+                    <h3 class="subtitulo">Habilidades técnicas</h3>
+                    <div class="row">
+                        <div class="col-xl-6">
+                            <div class="habilidad">
+                                <span>HTML</span>
+                                <div class="progress" role="progressbar" aria-label="HTML" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 85%">85%</div></div>
+                            </div>
+                            <div class="habilidad">
+                                <span>CSS</span>
+                                <div class="progress" role="progressbar" aria-label="CSS" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 80%">80%</div></div>
+                            </div>
+                            <div class="habilidad">
+                                <span>Bootstrap</span>
+                                <div class="progress" role="progressbar" aria-label="Bootstrap" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 70%">70%</div></div>
+                            </div>
+                        </div>
+                        <div class="col-xl-6">
+                            <div class="habilidad">
+                                <span>JavaScript</span>
+                                <div class="progress" role="progressbar" aria-label="JavaScript" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 65%">65%</div></div>
+                            </div>
+                            <div class="habilidad">
+                                <span>Diseño responsive</span>
+                                <div class="progress" role="progressbar" aria-label="Diseño responsive" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 75%">75%</div></div>
+                            </div>
+                            <div class="habilidad">
+                                <span>Git y GitHub</span>
+                                <div class="progress" role="progressbar" aria-label="Git y GitHub" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 60%">60%</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Proyectos desarrollados -->
+                <section id="proyectos">
+                    <h2><i class="fa-solid fa-laptop-code"></i>Proyectos desarrollados</h2>
+                    <div class="row g-4">
+
+                        <div class="col-md-4">
+                            <div class="card tarjeta h-100">
+                                <div class="marco"><div class="marco-barra"><span></span><span></span><span></span><small>tablas_dif.html</small></div><img src="img/proyectos/inscripcion.jpg" class="card-img-top" alt="Captura del proyecto Inscripción de Materias"></div>
+                                <div class="card-body">
+                                    <h3 class="card-title h5">Inscripción de Materias</h3>
+                                    <p class="card-text">Tabla de materias inscritas con colores y estilos propios.</p>
+                                    <p class="tec"><i class="fa-solid fa-code"></i> HTML · CSS</p>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-inscripcion">Ver detalles</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card tarjeta h-100">
+                                <div class="marco"><div class="marco-barra"><span></span><span></span><span></span><small>Practica2.html</small></div><img src="img/proyectos/heladeria.jpg" class="card-img-top" alt="Captura del proyecto Heladería Rosita"></div>
+                                <div class="card-body">
+                                    <h3 class="card-title h5">Heladería Rosita</h3>
+                                    <p class="card-text">Página de una heladería con productos, ofertas y reclamos.</p>
+                                    <p class="tec"><i class="fa-solid fa-code"></i> HTML</p>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-heladeria">Ver detalles</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="card tarjeta h-100">
+                                <div class="marco"><div class="marco-barra"><span></span><span></span><span></span><small>biblioteca.html</small></div><img src="img/proyectos/biblioteca.jpg" class="card-img-top" alt="Captura del proyecto Biblioteca Universitaria"></div>
+                                <div class="card-body">
+                                    <h3 class="card-title h5">Biblioteca HTML</h3>
+                                    <p class="card-text">Página de una biblioteca universitaria con horarios y servicios.</p>
+                                    <p class="tec"><i class="fa-solid fa-code"></i> HTML</p>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-biblioteca">Ver detalles</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <p class="mt-4"><a class="ver-todos" href="proyectos.html">Ver todos los proyectos <i class="fa-solid fa-arrow-right"></i></a></p>
+                </section>
+
+                <!-- Tecnologías utilizadas -->
+                <section id="tecnologias">
+                    <h2><i class="fa-solid fa-gears"></i>Tecnologías utilizadas</h2>
+                    <div class="tecnologias">
+                        <div class="tecnologia"><div class="icono"><img src="img/logos/html5.svg" alt="Logo de HTML5"></div>HTML5</div>
+                        <div class="tecnologia"><div class="icono"><img src="img/logos/css3.svg" alt="Logo de CSS3"></div>CSS3</div>
+                        <div class="tecnologia"><div class="icono"><img src="img/logos/bootstrap.svg" alt="Logo de Bootstrap"></div>Bootstrap</div>
+                        <div class="tecnologia"><div class="icono"><img src="img/logos/javascript.svg" alt="Logo de JavaScript"></div>JavaScript</div>
+                        <div class="tecnologia"><div class="icono"><img src="img/logos/vscode.svg" alt="Logo de VS Code"></div>VS Code</div>
+                        <div class="tecnologia"><div class="icono"><img src="img/logos/git.svg" alt="Logo de Git"></div>Git</div>
+                        <div class="tecnologia"><div class="icono"><img src="img/logos/figma.svg" alt="Logo de Figma"></div>Figma</div>
+                    </div>
+                </section>
+
+                <!-- Experiencia laboral -->
+                <section id="experiencia">
+                    <h2><i class="fa-solid fa-briefcase"></i>Experiencia laboral</h2>
+
+                    <div class="card puesto">
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap justify-content-between gap-1">
+                                <h3 class="puesto-titulo">Desarrollador Web Junior</h3>
+                                <span class="badge text-bg-primary align-self-start">2025 – Actualidad</span>
+                            </div>
+                            <p class="empresa"><i class="fa-solid fa-building"></i> Nexora Software · Tarija, Bolivia</p>
+                            <ul>
+                                <li>Maquetación de sitios web responsivos con HTML5, CSS3 y Bootstrap.</li>
+                                <li>Conversión de diseños de Figma a páginas funcionales.</li>
+                                <li>Control de versiones del equipo con Git y GitHub.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card puesto">
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap justify-content-between gap-1">
+                                <h3 class="puesto-titulo">Desarrollador Front-End (pasantía)</h3>
+                                <span class="badge text-bg-primary align-self-start">2024 – 2025</span>
+                            </div>
+                            <p class="empresa"><i class="fa-solid fa-building"></i> Pixel Andino Studio · Tarija, Bolivia</p>
+                            <ul>
+                                <li>Desarrollo de páginas institucionales y landing pages para clientes locales.</li>
+                                <li>Formularios de contacto con validación básica en JavaScript.</li>
+                                <li>Ajustes de diseño adaptable para móviles y tabletas.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card puesto">
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap justify-content-between gap-1">
+                                <h3 class="puesto-titulo">Asistente de desarrollo web (freelance)</h3>
+                                <span class="badge text-bg-primary align-self-start">2023 – 2024</span>
+                            </div>
+                            <p class="empresa"><i class="fa-solid fa-building"></i> Tarija Digital Lab · Tarija, Bolivia</p>
+                            <ul>
+                                <li>Creación de páginas sencillas para pequeños negocios.</li>
+                                <li>Mantenimiento y actualización de contenido de sitios existentes.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p class="nota-ejemplo"><i class="fa-solid fa-circle-info"></i> Empresas y cargos de ejemplo, con fines académicos.</p>
+                </section>
+
+
+                <!-- Del wireframe al sitio -->
+                <section id="proceso">
+                    <h2><i class="fa-solid fa-pen-ruler"></i>Del wireframe al sitio</h2>
+                    <p>Primero diseñé la estructura en Figma, sin colores ni imágenes, y después la programé con HTML, CSS y Bootstrap. Toca una imagen para verla en grande.</p>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card tarjeta h-100">
+                                <div class="marco">
+                                    <div class="marco-barra"><span></span><span></span><span></span><small>Figma · wireframe</small></div>
+                                    <button type="button" class="boton-imagen" data-bs-toggle="modal" data-bs-target="#modal-wireframe" aria-label="Ver el wireframe en grande">
+                                        <img src="img/wireframe-inicio.jpg" class="card-img-top" alt="Wireframe de la página de inicio hecho en Figma" loading="lazy">
+                                    </button>
+                                </div>
+                                <div class="card-body">
+                                    <h3 class="card-title h5">1. Wireframe</h3>
+                                    <p class="card-text">Boceto de la estructura: dónde va cada bloque, antes de pensar en el diseño final.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card tarjeta h-100">
+                                <div class="marco">
+                                    <div class="marco-barra"><span></span><span></span><span></span><small>index.html · sitio final</small></div>
+                                    <button type="button" class="boton-imagen" data-bs-toggle="modal" data-bs-target="#modal-sitio" aria-label="Ver el sitio final en grande">
+                                        <img src="img/sitio-inicio.jpg" class="card-img-top" alt="Captura de la página de inicio terminada" loading="lazy">
+                                    </button>
+                                </div>
+                                <div class="card-body">
+                                    <h3 class="card-title h5">2. Sitio final</h3>
+                                    <p class="card-text">Mismas zonas del boceto, ahora con colores, logos, proyectos reales y adaptado a celular.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mt-1">
+                        <div class="col-md-6">
+                            <div class="card info h-100"><div class="card-body">
+                                <h3><i class="fa-solid fa-check"></i> Lo que se mantuvo</h3>
+                                <p class="card-text">Encabezado oscuro, presentación con foto, barra lateral "Sobre mí", tarjetas de proyectos y recuadros de tecnologías.</p>
+                            </div></div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card info h-100"><div class="card-body">
+                                <h3><i class="fa-solid fa-plus"></i> Lo que se agregó</h3>
+                                <p class="card-text">Animaciones, filtros de proyectos, modo oscuro, formulario real, experiencia y el QR de evaluación.</p>
+                            </div></div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- BARRA LATERAL -->
+            <aside class="col-lg-3">
+                <div class="lateral-fijo">
+                    <div class="card lateral text-center">
+                        <div class="card-body">
+                            <h2>Sobre mí</h2>
+                            <div class="foto-mini"><img src="img/avatar.svg" alt="Avatar de Leandro"></div>
+                            <p><i class="fa-solid fa-location-dot"></i> Tarija, Bolivia</p>
+                            <p><i class="fa-solid fa-circle-check"></i> Disponible para proyectos</p>
+                            <p><a href="https://github.com/tjivanroca-rgb" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></p>
+                            <p><a href="https://www.linkedin.com/in/ivan-roca-b44153457" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></p>
+                            <a class="btn btn-outline-primary w-100 mt-2" href="CV-Leandro-Romero.pdf" download="CV-Leandro-Romero.pdf"><i class="fa-solid fa-download"></i> Descargar CV</a>
+                        </div>
+                    </div>
+                    <div class="card lateral evaluacion text-center mt-3">
+                        <div class="card-body">
+                            <h2>Evalúa mi proyecto</h2>
+                            <img src="img/qr-evaluacion.png" class="qr" alt="Código QR del formulario de evaluación del proyecto" width="128" height="128">
+                            <p>Responde un breve formulario.</p>
+                            <a class="btn btn-primary btn-sm w-100" href="https://forms.gle/Hbcn6JqfKV2JArrc9" target="_blank" rel="noopener"><i class="fa-solid fa-clipboard-check"></i> Abrir formulario</a>
+                        </div>
+                    </div>
+                    <div class="card lateral indice mt-3">
+                        <div class="card-body">
+                            <h2>En esta página</h2>
+                            <nav class="list-group list-group-flush" id="indice" aria-label="Índice de la página">
+                                <a class="list-group-item list-group-item-action" href="#perfil"><i class="fa-solid fa-user-graduate"></i> Perfil y habilidades</a>
+                                <a class="list-group-item list-group-item-action" href="#proyectos"><i class="fa-solid fa-laptop-code"></i> Proyectos</a>
+                                <a class="list-group-item list-group-item-action" href="#tecnologias"><i class="fa-solid fa-gears"></i> Tecnologías</a>
+                                <a class="list-group-item list-group-item-action" href="#experiencia"><i class="fa-solid fa-briefcase"></i> Experiencia</a>
+                                <a class="list-group-item list-group-item-action" href="#proceso"><i class="fa-solid fa-pen-ruler"></i> Del wireframe al sitio</a>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-lg-4 text-lg-start"><p>© 2026 Leandro Romero · Portafolio profesional</p></div>
+                <div class="col-lg-4"><p><a href="index.html">Inicio</a> · <a href="proyectos.html">Proyectos</a> · <a href="contacto.html">Contacto</a></p></div>
+                <div class="col-lg-4 text-lg-end"><p><a href="mailto:romerorocaleandroivan450@gmail.com"><i class="fa-solid fa-envelope"></i> romerorocaleandroivan450@gmail.com</a></p></div>
+            </div>
+            <p class="felicitacion solo-navidad"><i class="fa-solid fa-tree"></i> Feliz Navidad y próspero Año Nuevo <i class="fa-solid fa-gift"></i></p>
+        </div>
+    </footer>
+
+
+    <!-- Detalle del proyecto: Inscripción de Materias -->
+    <div class="modal fade" id="modal-inscripcion" tabindex="-1" role="dialog" aria-labelledby="titulo-inscripcion" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titulo-inscripcion">Inscripción de Materias</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><div class="marco marco-modal"><div class="marco-barra"><span></span><span></span><span></span><small>tablas_dif.html</small></div><img src="img/proyectos/inscripcion.jpg" class="img-fluid rounded border" alt="Captura de Inscripción de Materias"></div></div>
+                        <div class="col-md-6">
+                            <p>Resumen de inscripción de un estudiante, presentado en una tabla con colores, bordes redondeados y filas alternadas para leer mejor los datos.</p>
+                            <h3 class="h6">Qué incluye</h3>
+                            <ul><li>Tabla con código, materia, grupo, horario y créditos</li><li>Estructura con header, section y footer</li><li>Estilos propios en CSS (colores, bordes y espaciados)</li></ul>
+                            <p class="mb-0"><span class="badge text-bg-primary">HTML</span> <span class="badge text-bg-primary">CSS</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-primary" href="trabajos/tablas_dif.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir proyecto</a>
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detalle del proyecto: Heladería Rosita -->
+    <div class="modal fade" id="modal-heladeria" tabindex="-1" role="dialog" aria-labelledby="titulo-heladeria" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titulo-heladeria">Heladería Rosita</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><div class="marco marco-modal"><div class="marco-barra"><span></span><span></span><span></span><small>Practica2.html</small></div><img src="img/proyectos/heladeria.jpg" class="img-fluid rounded border" alt="Captura de Heladería Rosita"></div></div>
+                        <div class="col-md-6">
+                            <p>Página web de una heladería con menú de navegación y cuatro secciones: Home, Productos, Ofertas y Reclamos.</p>
+                            <h3 class="h6">Qué incluye</h3>
+                            <ul><li>Menú de navegación con enlaces entre secciones</li><li>Tabla, listas e imágenes de los productos</li><li>Formulario de reclamos con campos y lista desplegable</li></ul>
+                            <p class="mb-0"><span class="badge text-bg-primary">HTML</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-primary" href="trabajos/Practica2.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir proyecto</a>
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detalle del proyecto: Biblioteca Universitaria -->
+    <div class="modal fade" id="modal-biblioteca" tabindex="-1" role="dialog" aria-labelledby="titulo-biblioteca" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titulo-biblioteca">Biblioteca Universitaria</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><div class="marco marco-modal"><div class="marco-barra"><span></span><span></span><span></span><small>biblioteca.html</small></div><img src="img/proyectos/biblioteca.jpg" class="img-fluid rounded border" alt="Captura de Biblioteca Universitaria"></div></div>
+                        <div class="col-md-6">
+                            <p>Presentación de una biblioteca universitaria con su descripción, horarios de atención y una frase destacada.</p>
+                            <h3 class="h6">Qué incluye</h3>
+                            <ul><li>Títulos y párrafos con la información de la biblioteca</li><li>Imagen y línea separadora</li><li>Frase destacada en cursiva</li></ul>
+                            <p class="mb-0"><span class="badge text-bg-primary">HTML</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-primary" href="trabajos/biblioteca.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir proyecto</a>
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Ventanas con las imágenes en grande -->
+    <div class="modal fade" id="modal-wireframe" tabindex="-1" role="dialog" aria-labelledby="titulo-wireframe" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titulo-wireframe">Wireframe en Figma</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><img src="img/wireframe-inicio.jpg" class="img-fluid" alt="Wireframe de la página de inicio hecho en Figma"></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="modal-sitio" tabindex="-1" role="dialog" aria-labelledby="titulo-sitio" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titulo-sitio">Sitio final</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body"><img src="img/sitio-inicio.jpg" class="img-fluid" alt="Captura de la página de inicio terminada"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

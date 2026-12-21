@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heladería Rosita</title>
+    <link rel="stylesheet" href="../vendor/fonts/poppins.css">
+    <link rel="stylesheet" href="heladeria.css">
+</head>
+<body>
+    <header>
+        <div class="titulo"> 
+            <h1 id="inicio">Heladeria "ROSITA"</h1>
+        </div>     
+    </header>
+    <nav>
+        <div class="navegacion"></div>
+        <div class="item"><a href="#home">Home</a></div>
+        <div class="item"><a href="#productos">Productos</a></div>
+        <div class="item"><a href="#ofertas">Ofertas</a></div>
+        <div class="item"><a href="#reclamos">Reclamos</a></div>
+    </nav>
+    <main>
+        <section>
+            <div class="subtitulo">
+                <h2 id="home">HOME</h2>
+            <img src="img/heladeria.jpg" alt="Fachada de la Heladeria" width="600" height="450">
+            </div>
+            
+        </section>
+        <section>
+            <div class="subtitulo">
+                <h2 id="productos">PRODUCTOS</h2>
+            </div>           
+            <div class="productos"></div>
+            <table border="2">
+                <div class="encabezado">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>PRODUCTO</th>
+                            <th>IMAGEN</th>
+                            <th>PRECIO</th>
+                        </tr>
+                    </thead>
+                </div>
+                <tbody>
+                <tr>
+                    <td>001</td>
+                    <td>Helado de Fresa</td>
+                    <td><img src="img/helado-de-fresa-casero.jpg" alt="Helado de Fresa" width="75" height="75"></td>
+                    <td>12 Bs.</td>
+                </tr>
+                <tr>
+                    <td>002</td>
+                    <td>Helado de Chocolate</td>
+                    <td><img src="img/Helado-de-Platano-y-Chocolate.jpg" alt="Helado de Chocolate" width="75" height="75"></td>
+                    <td>15 Bs.</td>
+                </tr>
+                <tr>
+                    <td>003</td>
+                    <td>Helado de Mango</td>
+                    <td><img src="img/Helado-Cremoso-de-Mango-y-Coco.jpg" alt="Helado de Mango" width="75" height="75"></td>
+                    <td>17 Bs.</td>
+                </tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+        <section>
+            <div class="subtitulo">
+                <h2 id="ofertas">OFERTAS</h2>
+            </div>
+            <div class="ofertas"></div>
+                <ul>
+                    <li>Descuentos
+                     <ul>
+                         <li>Simple (10%)</li>
+                            <li>Doble (15%)</li>
+                            <li>Triple (20%)</li>
+                            <li>Cono (5%)</li>
+                            <li>Vasito (10%)</li>
+                     </ul>               
+                    </li>
+                </ul>
+            </div>         
+        </section>
+        <section>
+            <div class="subtitulo">
+                <h2 id="reclamos">RECLAMOS</h2>
+            </div>
+            <div class="reclamos"></div>
+                <form action="" method="post">
+                <p>
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text" name="nombre" id="nombre" required placeholder="Ejm. Leandro Romero">
+                </p>
+                <p>
+                    <label for="pedido">Pedido:</label>
+                    <select name="pedido" id="pedido" required>
+                        <option value="">Seleccione un Producto</option>
+                        <option value="">Helado de Fresa</option>
+                        <option value="">Helado de Chocolate</option>
+                        <option value="">Helado de Mango</option>
+                    </select>
+                </p>     
+                </p> 
+                <p>
+                    <label for="fecha">Fecha:</label>
+                    <input type="date" name="fecha" id="fecha">
+                </p>
+                <p>
+                    <label for="reclamo">Descripción del Reclamo:</label><br>
+                    <textarea name="reclamo" id="reclamo" minlength="0" maxlength="100"></textarea>
+                </p>
+                <div class="enviar">
+                    <button type="submit">Enviar</button>
+                </div>
+                <div class="limpiar">
+                    <button type="reset">Limpiar</button>
+                </div>            
+            </div>
+        </section>
+    </main>
+        <footer>
+            <div class="subtitulo">
+                <h2>Ubicación: </h2>
+            </div>
+            <p>Plaza Principal Luis de Fuentes Vargas:
+                <a href="https://maps.app.goo.gl/Er5xYXbib7dFpSXV8" target="_blank" rel="noopener">Ver maps</a>
+            </p>
+            <p>&copy; 2026 Heladeria "Rosita"</p>
+        </footer>
+        <p><a href="#inicio">Volver arriba</a></p>
+</body>
+</body>
+</html>

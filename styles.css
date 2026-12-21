@@ -1,0 +1,469 @@
+/* 1. Body: define la fuente, el color de fondo y 
+el color del texto de toda la página. */
+/* Colores principales en variables: así el tema navideño solo cambia estas dos
+   líneas y todo el sitio cambia de color. */
+:root{
+    --principal: #2563EB;
+    --principal-oscuro: #1D4ED8;
+    --bs-primary-rgb: 37, 99, 235;
+    --principal-texto: var(--principal);   /* para textos e íconos: se aclara en modo oscuro */
+
+    /* colores neutros: el modo oscuro solo cambia estas variables */
+    --fondo: #F8FAFC;
+    --texto: #0F172A;
+    --borde: #CBD5E1;
+    --superficie: #FFFFFF;
+    --suave: #475569;
+    --barra-marco: #E2E8F0;
+}
+
+body{
+    font-family: Poppins, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+}
+/* 2. Encabezado y menú: la barra de arriba con el logo 
+y los enlaces, que cambian a naranja al pasar el mouse. */
+/* ---------- Encabezado y menú ---------- */
+.encabezado{
+    background-color: #1E293B;
+    border-bottom: 4px solid var(--principal);
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+}
+
+.logo{
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo:hover{color: white;}
+
+.menu{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 0 auto;
+}
+
+.menu a{
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.menu a:hover, .menu a.activo{color: #F59E0B;}
+
+
+/* 3. Botones: personalizo los botones de Bootstrap con mis colores y 
+un efecto de crecer al pasar el mouse. */
+/* ---------- Botones de Bootstrap con mis colores ---------- */
+.btn{
+    font-weight: 600;
+    border-radius: 8px;
+    transition: transform .2s;
+}
+
+.btn:hover{transform: scale(1.05);}
+
+.btn-primary{background-color: var(--principal); border-color: var(--principal);}
+.btn-primary:hover{background-color: var(--principal-oscuro); border-color: var(--principal-oscuro);}
+
+.btn-outline-primary{color: var(--principal-texto); border-color: var(--principal-texto); background-color: var(--superficie);}
+.btn-outline-primary:hover{background-color: var(--principal); border-color: var(--principal); color: white;}
+
+.btn-warning{background-color: #F59E0B; border-color: #F59E0B; color: #0F172A;}
+.btn-warning:hover{background-color: #D97706; border-color: #D97706; color: #0F172A;}
+
+/* 4. Contenido principal: da el estilo a los títulos de sección 
+y separa cada sección de la siguiente. */
+/* ---------- Contenido principal ---------- */
+.contenido section{margin-bottom: 48px;}
+
+.contenido h2,
+.contenido > section > h1{
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--texto);
+    margin-bottom: 16px;
+}
+
+.contenido h2 i, .contenido > section > h1 i{font-size: 22px; color: var(--principal-texto); margin-right: 6px;}
+/* 5. Presentación personal: la foto redonda, el nombre y el cargo. */
+/* ---------- Presentación personal ---------- */
+.foto-perfil{
+    display: grid;
+    place-items: center;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    background-color: var(--borde);
+    border: 2px solid var(--texto);
+    border-radius: 50%;
+    font-size: 80px;
+    color: #64748B;
+    overflow: hidden;
+}
+
+.foto-perfil img{width: 100%; height: 100%; object-fit: cover;}
+
+.presentacion h1{font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 10px;}
+.cargo{font-size: 22px;}
+.presentacion .btn{margin: 6px 6px 0 0;}
+
+/* 6. Perfil: las tarjetas de formación, intereses y objetivo. */
+/* ---------- Perfil: tarjetas de información ---------- */
+.info{border: 1px solid var(--borde); border-radius: 8px;}
+.info h3{font-size: 17px; font-weight: 700; margin-bottom: 6px;}
+.info h3 i{color: var(--principal-texto); margin-right: 4px;}
+.info p{font-size: 14px; margin: 0;}
+
+.subtitulo{font-size: 20px; font-weight: 700; margin-bottom: 14px;}
+
+/* 7. Habilidades: las barras de progreso con su porcentaje. */
+/* ---------- Habilidades (progress de Bootstrap) ---------- */
+.habilidad{margin-bottom: 14px;}
+.habilidad span{display: block; margin-bottom: 4px;}
+
+.progress{
+    max-width: 400px;
+    height: 18px;
+    background-color: var(--borde);
+    border-radius: 9px;
+    font-size: 11px;
+}
+
+.progress-bar{background-color: var(--principal); font-weight: 600;}
+
+/* 8. Tarjetas de proyectos: cada proyecto en una 
+tarjeta que crece un poco al pasar el mouse. */
+/* ---------- Tarjetas de proyectos (card de Bootstrap) ---------- */
+.tarjeta{
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform .2s;
+}
+
+.tarjeta:hover{transform: scale(1.03); border-color: #F59E0B;}
+
+.tarjeta .card-title{font-size: 18px; font-weight: 700;}
+.tarjeta .card-text{font-size: 14px;}
+.tec{font-size: 13px; color: var(--principal-texto); font-weight: 600;}
+
+.ver-todos{font-size: 18px; color: var(--principal-texto); text-decoration: none;}
+.ver-todos:hover{text-decoration: underline;}
+
+/* 9. Tecnologías: los logos en cuadros ordenados en fila. */
+/* ---------- Tecnologías con logos ---------- */
+.tecnologias{display: flex; flex-wrap: wrap; gap: 24px 30px;}
+.tecnologia{width: 90px; text-align: center; font-size: 14px; font-weight: 700;}
+
+.icono{
+    display: grid;
+    place-items: center;
+    width: 90px;
+    height: 90px;
+    margin-bottom: 8px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    transition: transform .2s;
+}
+
+.icono:hover{transform: scale(1.08); border-color: #F59E0B;}
+.icono img{width: 48px; height: 48px;}
+
+/* 10. Barra lateral: la tarjeta "Sobre mí" con foto, ubicación y enlaces. */
+/* ---------- Barra lateral ---------- */
+.lateral{
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+}
+
+.lateral h2{font-size: 18px; font-weight: 700; margin-bottom: 14px;}
+
+.foto-mini{
+    display: grid;
+    place-items: center;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 16px;
+    background-color: var(--borde);
+    border-radius: 50%;
+    font-size: 40px;
+    color: #64748B;
+    overflow: hidden;
+}
+
+.foto-mini img{width: 100%; height: 100%; object-fit: cover;}
+
+.lateral p{font-size: 14px; font-weight: 600; text-align: left; margin-bottom: 8px;}
+.lateral p i{width: 22px; color: var(--principal-texto);}
+
+/* 11. Contacto: el formulario, los datos y el mapa, cada uno en su caja. */
+/* ---------- Formulario de contacto ---------- */
+.formulario, .datos{
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.datos h2{font-size: 22px;}
+.datos p i{width: 24px; color: var(--principal-texto);}
+.lateral p a, .datos p a{color: inherit; text-decoration: none;}
+.lateral p a:hover, .datos p a:hover{color: var(--principal-texto);}
+.datos p{overflow-wrap: anywhere;}
+
+/* 12. Pie de página: la barra de abajo con los enlaces y el correo. */
+/* cuadro "mensaje enviado" */
+#modalEnviado .modal-title{color: #16A34A; font-weight: 700;}
+.modal-title{font-weight: 700;}
+
+.mapa{
+    display: block;
+    width: 100%;
+    height: 220px;
+    margin-top: 16px;
+    border: 0;
+    border-radius: 8px;
+}
+
+/* 12. Pie de página: la barra de abajo con los enlaces y el correo. */
+/* ---------- Pie de página ---------- */
+.pie{
+    background-color: #1E293B;
+    border-top: 4px solid var(--principal);
+    color: white;
+    padding: 24px 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pie p{margin: 0 0 6px;}
+.pie a{color: white; text-decoration: none;}
+.pie a:hover{color: #F59E0B;}
+
+
+/* 13. Media queries: ajustan el diseño según 
+el tamaño de pantalla (celular, tablet y computadora). */
+/* =========================================================
+   @media (mobile first): tablet desde 600px, PC desde 960px
+   ========================================================= */
+@media (min-width:600px){
+    .encabezado{padding: 16px 40px;}
+
+    .habilidad{display: flex; align-items: center; gap: 20px;}
+    .habilidad span{width: 150px; margin-bottom: 0;}
+    .progress{flex: 1;}
+}
+
+@media (min-width:960px){
+    .presentacion h1{font-size: 46px;}
+    .cargo{font-size: 24px;}
+    .contenido h2, .contenido > section > h1{font-size: 32px;}
+    .lateral-fijo{
+        position: sticky;
+        top: 20px;
+        max-height: calc(100vh - 40px);   /* si la pantalla es baja, la barra tiene su propio scroll */
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+}
+
+
+/* 14. Experiencia laboral: las tarjetas de 
+cada trabajo con una línea azul al costado. */
+/* ---------- Experiencia laboral ---------- */
+.puesto{border-left: 4px solid var(--principal); margin-bottom: 16px;}
+.puesto-titulo{font-size: 18px; font-weight: 700; margin: 0;}
+.empresa{color: var(--suave); font-size: 14px; margin: 4px 0 8px;}
+.puesto ul{margin: 0; padding-left: 20px; font-size: 14px;}
+.nota-ejemplo{font-size: 13px; color: var(--suave); margin-top: 8px;}
+
+/* ---------- Marco de navegador para las capturas de proyectos ---------- */
+/* La barra gris con tres puntos y el nombre del archivo hace que cada
+   captura parezca una ventana de navegador. */
+.marco-barra{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background-color: var(--barra-marco);
+    border-bottom: 1px solid var(--borde);
+}
+
+.marco-barra span{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #94A3B8;
+}
+
+.marco-barra small{
+    margin-left: 8px;
+    padding: 1px 10px;
+    background-color: var(--superficie);
+    border-radius: 10px;
+    font-size: 11px;
+    color: var(--suave);
+}
+
+.marco img{display: block; width: 100%;}
+.marco-modal{border: 1px solid var(--borde); border-radius: 8px; overflow: hidden;}
+
+/* ---------- Animaciones al bajar (las activa script.js) ---------- */
+/* .oculto: estado inicial invisible. .aparece: la animación de entrada. */
+.oculto{opacity: 0; transform: translateY(24px);}
+
+@keyframes aparecer{from{opacity: 0; transform: translateY(24px);}}
+.aparece{animation: aparecer .6s ease backwards;}
+
+/* las barras de habilidades se "llenan" al aparecer */
+@keyframes llenar{from{width: 0;}}
+.habilidad.aparece .progress-bar{animation: llenar 1s ease .2s backwards;}
+
+/* si la persona prefiere menos movimiento, o al imprimir, no hay animación */
+@media print, (prefers-reduced-motion: reduce){
+    .oculto{opacity: 1; transform: none;}
+    .aparece, .habilidad.aparece .progress-bar{animation: none;}
+}
+
+/* ---------- Filtros de proyectos ---------- */
+.filtros .btn{margin: 0 6px 8px 0;}
+
+/* =========================================================
+   Tema navideño (se activa con la clase "navidad" en <html>)
+   ========================================================= */
+.solo-navidad{display: none;}
+.navidad .solo-navidad{display: inline;}
+
+.navidad{
+    --principal: #B91C1C;
+    --principal-oscuro: #991B1B;
+    --bs-primary-rgb: 185, 28, 28;
+}
+
+/* franja de saludo y cuenta regresiva */
+.navidad .aviso{
+    display: block;
+    background-color: #B91C1C;
+    color: white;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+}
+
+/* líneas roja y verde que enmarcan la página */
+.navidad .pie{border-top-color: #15803D;}
+.navidad .lateral{border-top: 4px solid #15803D;}
+.navidad .tarjeta:hover, .navidad .icono:hover{border-color: #15803D;}
+.navidad .puesto{border-left-color: #15803D;}
+.navidad .pie .felicitacion{display: block; margin-top: 12px; color: #F59E0B; text-align: center;}
+
+/* botón para quitar o poner el tema */
+#botonTema{font-weight: 600;}
+
+/* nieve (la crea script.js) */
+#nieve{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.copo{
+    position: absolute;
+    top: -30px;
+    color: #93C5FD;
+    animation: caer linear infinite;
+}
+
+@keyframes caer{
+    to{transform: translate(40px, 110vh) rotate(360deg);}
+}
+
+@media print{
+    #nieve{display: none;}
+}
+
+/* ---------- Tarjeta de índice de la barra lateral ---------- */
+.indice h2{margin-bottom: 8px;}
+.indice .list-group-item{
+    padding: 4px 4px;
+    border: 0;
+    background-color: transparent;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.indice .list-group-item i{width: 22px; color: var(--principal-texto);}
+.indice .list-group-item:hover{color: var(--principal-texto);}
+
+/* la sección donde estás se marca con una línea y color principal */
+.indice .list-group-item.activo{color: var(--principal-texto); border-left: 3px solid var(--principal); padding-left: 10px;}
+
+/* ---------- Tarjeta con el QR de evaluación ---------- */
+.evaluacion h2{margin-bottom: 8px;}
+.evaluacion .qr{
+    width: 128px;
+    height: 128px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 4px;
+    background-color: white;
+}
+.evaluacion p{font-size: 14px; margin: 8px 0 12px;}
+
+/* =========================================================
+   Modo oscuro (se activa con la clase "oscuro" en <html>)
+   ========================================================= */
+.oscuro{
+    --fondo: #0B1220;
+    --texto: #E2E8F0;
+    --borde: #334155;
+    --superficie: #1E293B;
+    --suave: #94A3B8;
+    --barra-marco: #0F172A;
+
+    /* variables de Bootstrap: así tarjetas, ventanas y formularios también se oscurecen */
+    --bs-body-bg: #1E293B;
+    --bs-body-color: #E2E8F0;
+    --bs-border-color: #334155;
+}
+
+.oscuro{--principal-texto: #60A5FA;}
+.oscuro.navidad{--principal-texto: #F87171;}
+.oscuro .encabezado, .oscuro .pie{background-color: #111C30;}
+.oscuro .btn-outline-primary:hover{color: white;}
+#botonOscuro{font-weight: 600;}
+
+/* ---------- Botón flotante del modo presentación ---------- */
+#botonPresentacion{
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 1040;
+    border: 1px solid rgba(255, 255, 255, .4);
+}
+
+@media print{
+    #botonPresentacion{display: none;}
+}
+
+/* ---------- Del wireframe al sitio ---------- */
+/* el botón envuelve la imagen para poder abrirla en grande sin perder el estilo */
+.boton-imagen{display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in;}
+.boton-imagen img{display: block; width: 100%; height: auto;}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contacta a Leandro Romero, desarrollador web front-end en Tarija, Bolivia.">
+    <meta property="og:title" content="Leandro Romero | Portafolio de desarrollador web">
+    <meta property="og:description" content="Contacta a Leandro Romero, desarrollador web front-end en Tarija, Bolivia.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tjivanroca-rgb.github.io/portafolio/img/og.png">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <title>Contacto | Leandro Romero</title>
+    <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="vendor/fonts/poppins.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // Temas guardados: Navidad (activa por defecto) y modo oscuro (apagado por defecto)
+        try {
+            var raiz = document.documentElement;
+            if (localStorage.getItem('tema') !== 'formal') { raiz.classList.add('navidad'); }
+            if (localStorage.getItem('modo') === 'oscuro') { raiz.classList.add('oscuro'); raiz.setAttribute('data-bs-theme', 'dark'); }
+        } catch (e) { document.documentElement.classList.add('navidad'); }
+    </script>
+</head>
+<body>
+    <div class="aviso solo-navidad"><i class="fa-solid fa-snowflake"></i> <span id="cuentaNavidad">Felices fiestas</span> <i class="fa-solid fa-snowflake"></i></div>
+
+
+    <!-- ENCABEZADO + MENÚ -->
+    <header class="encabezado">
+        <a class="logo" href="index.html">LR | Portafolio</a>
+        <nav class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="index.html#perfil">Perfil</a>
+            <a href="proyectos.html">Proyectos</a>
+            <a href="index.html#tecnologias">Tecnologías</a>
+            <a href="index.html#experiencia">Experiencia</a>
+            <a class="activo" href="contacto.html">Contacto</a>
+        </nav>
+        <a class="btn btn-warning" href="contacto.html"><i class="fa-solid fa-envelope"></i> Contáctame</a>
+        <button type="button" class="btn btn-outline-light btn-sm" id="botonTema" aria-pressed="true" title="Activar o quitar el tema navideño"><i class="fa-solid fa-snowflake"></i> <span>Quitar Navidad</span></button>
+        <button type="button" class="btn btn-outline-light btn-sm" id="botonOscuro" aria-pressed="false" title="Cambiar entre modo claro y oscuro"><i class="fa-solid fa-moon"></i> <span>Modo oscuro</span></button>
+    </header>
+
+    <div class="container mt-4 mb-4">
+        <div class="row g-4">
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <main class="col-lg-9 contenido">
+
+                <section>
+                    <h1><i class="fa-solid fa-paper-plane"></i>Contacto</h1>
+                    <p>¿Tienes un proyecto o una idea? Escríbeme y te responderé lo antes posible. <i class="fa-solid fa-tree solo-navidad"></i></p>
+
+                    <div class="row g-4">
+
+                        <!-- Formulario de contacto -->
+                        <div class="col-xl-7">
+                            <form class="formulario" id="formContacto">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="nombre" class="form-label">Nombre</label>
+                                        <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="correo" class="form-label">Correo electrónico</label>
+                                        <input type="email" class="form-control" id="correo" name="correo" placeholder="tucorreo@ejemplo.com" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="asunto" class="form-label">Asunto</label>
+                                        <input type="text" class="form-control" id="asunto" name="asunto" placeholder="¿Sobre qué quieres hablar?" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="mensaje" class="form-label">Mensaje</label>
+                                        <textarea class="form-control" id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                                    </div>
+                                    <input type="text" name="_honey" id="trampa" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary" id="botonEnviar"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+                                        <div class="alert alert-danger d-none mt-3 mb-0" role="alert" id="avisoError"></div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Datos de contacto -->
+                        <div class="col-xl-5">
+                            <div class="datos">
+                                <h2>Mis datos</h2>
+                                <p><i class="fa-solid fa-location-dot"></i> Universidad Domingo Savio, Av. Los Sauces esq. Fabián Ruiz, Tarija</p>
+                                <p class="text-break"><i class="fa-solid fa-envelope"></i> romerorocaleandroivan450@gmail.com</p>
+                                <p><a href="https://github.com/tjivanroca-rgb" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></p>
+                                <p><a href="https://www.linkedin.com/in/ivan-roca-b44153457" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></p>
+                                <iframe class="mapa" src="https://www.google.com/maps?q=-21.5369238,-64.7433707&z=17&output=embed" title="Mapa: Universidad Domingo Savio, Tarija" loading="lazy" allowfullscreen></iframe>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- BARRA LATERAL -->
+            <aside class="col-lg-3">
+                <div class="lateral-fijo">
+                    <div class="card lateral text-center">
+                        <div class="card-body">
+                            <h2>Sobre mí</h2>
+                            <div class="foto-mini"><img src="img/avatar.svg" alt="Avatar de Leandro"></div>
+                            <p><i class="fa-solid fa-location-dot"></i> Tarija, Bolivia</p>
+                            <p><i class="fa-solid fa-circle-check"></i> Disponible para proyectos</p>
+                            <p><a href="https://github.com/tjivanroca-rgb" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></p>
+                            <p><a href="https://www.linkedin.com/in/ivan-roca-b44153457" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></p>
+                            <a class="btn btn-outline-primary w-100 mt-2" href="CV-Leandro-Romero.pdf" download="CV-Leandro-Romero.pdf"><i class="fa-solid fa-download"></i> Descargar CV</a>
+                        </div>
+                    </div>
+                    <div class="card lateral evaluacion text-center mt-3">
+                        <div class="card-body">
+                            <h2>Evalúa mi proyecto</h2>
+                            <img src="img/qr-evaluacion.png" class="qr" alt="Código QR del formulario de evaluación del proyecto" width="128" height="128">
+                            <p>Responde un breve formulario.</p>
+                            <a class="btn btn-primary btn-sm w-100" href="https://forms.gle/Hbcn6JqfKV2JArrc9" target="_blank" rel="noopener"><i class="fa-solid fa-clipboard-check"></i> Abrir formulario</a>
+                        </div>
+                    </div>
+                    <div class="card lateral indice mt-3">
+                        <div class="card-body">
+                            <h2>Seguir explorando</h2>
+                            <nav class="list-group list-group-flush" aria-label="Otras secciones del portafolio">
+                                <a class="list-group-item list-group-item-action" href="index.html#perfil"><i class="fa-solid fa-user-graduate"></i> Perfil y habilidades</a>
+                                <a class="list-group-item list-group-item-action" href="proyectos.html"><i class="fa-solid fa-laptop-code"></i> Proyectos</a>
+                                <a class="list-group-item list-group-item-action" href="index.html#tecnologias"><i class="fa-solid fa-gears"></i> Tecnologías</a>
+                                <a class="list-group-item list-group-item-action" href="index.html#experiencia"><i class="fa-solid fa-briefcase"></i> Experiencia</a>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-lg-4 text-lg-start"><p>© 2026 Leandro Romero · Portafolio profesional</p></div>
+                <div class="col-lg-4"><p><a href="index.html">Inicio</a> · <a href="proyectos.html">Proyectos</a> · <a href="contacto.html">Contacto</a></p></div>
+                <div class="col-lg-4 text-lg-end"><p><a href="mailto:romerorocaleandroivan450@gmail.com"><i class="fa-solid fa-envelope"></i> romerorocaleandroivan450@gmail.com</a></p></div>
+            </div>
+            <p class="felicitacion solo-navidad"><i class="fa-solid fa-tree"></i> Feliz Navidad y próspero Año Nuevo <i class="fa-solid fa-gift"></i></p>
+        </div>
+    </footer>
+
+    <!-- Cuadro que aparece al "enviar" el mensaje (simulación) -->
+    <div class="modal fade" id="modalEnviado" tabindex="-1" role="dialog" aria-labelledby="tituloEnviado" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="tituloEnviado"><i class="fa-solid fa-circle-check"></i> ¡Mensaje enviado!</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    Gracias por escribirme, <strong id="nombreEnviado"></strong>. Recibí tu mensaje y te responderé lo antes posible.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Cuando se envía el formulario (y todos los campos "required" están llenos)...
+        // el mensaje se manda de verdad al correo, usando el servicio gratuito FormSubmit.
+        document.getElementById('formContacto').addEventListener('submit', function (evento) {
+            evento.preventDefault();                               // evita que la página se recargue
+            var formulario = this;
+            var boton = document.getElementById('botonEnviar');
+            var aviso = document.getElementById('avisoError');
+            var textoBoton = boton.innerHTML;
+            aviso.classList.add('d-none');
+            boton.disabled = true;
+            boton.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Enviando...';
+
+            var datos = {
+                nombre: document.getElementById('nombre').value,
+                email: document.getElementById('correo').value,    // FormSubmit lo usa para "responder a"
+                asunto: document.getElementById('asunto').value,
+                mensaje: document.getElementById('mensaje').value,
+                _subject: 'Portafolio: ' + document.getElementById('asunto').value,
+                _template: 'table',
+                _honey: document.getElementById('trampa').value    // campo trampa contra spam
+            };
+
+            fetch('https://formsubmit.co/ajax/romerorocaleandroivan450@gmail.com', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(datos)
+            })
+            .then(function (respuesta) { return respuesta.json(); })
+            .then(function (resultado) {
+                if (resultado.success === true || resultado.success === 'true') {
+                    document.getElementById('nombreEnviado').textContent = datos.nombre;
+                    new bootstrap.Modal(document.getElementById('modalEnviado')).show();   // muestra el cuadro
+                    formulario.reset();                                                    // limpia el formulario
+                } else {
+                    throw new Error(resultado.message || 'respuesta no exitosa');
+                }
+            })
+            .catch(function (error) {
+                console.log('No se pudo enviar:', error);
+                aviso.innerHTML = 'No se pudo enviar el mensaje. Revisa tu conexión e inténtalo de nuevo, o escríbeme directamente a <a href="mailto:romerorocaleandroivan450@gmail.com">romerorocaleandroivan450@gmail.com</a>.';
+                aviso.classList.remove('d-none');
+            })
+            .finally(function () {
+                boton.disabled = false;
+                boton.innerHTML = textoBoton;
+            });
+        });
+    </script>
+</body>
+</html>

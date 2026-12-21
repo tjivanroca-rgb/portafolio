@@ -1,0 +1,41 @@
+.tarjetas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+.tarjeta {
+    background: #3e92e6b7;
+    border: 1px solid #002757;
+    border-radius: 10px;
+    padding: 16px;
+    width: 300px;
+}
+img {
+    border-radius: 5px;
+    margin: 0 auto;
+    padding:0 auto;
+    width: 280px;
+}
+
+.tarjetab { color: #1f4e79; display: block;}
+
+.estado {
+    margin-bottom: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: #2e7485;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+.estado::after { content: "Base : celular · 1 columna"; }
+
+@media (min-width: 600px) {
+    .tarjetas { grid-template-columns: repeat(2, 1fr); }
+    .estado { background: #8f7aa8; }
+    .estado::after { content: "> 600px: tablet · 2 columnas"; }
+}
+@media (min-width: 960px) {
+    .tarjetas { grid-template-columns: repeat(3, 1fr); }
+    .estado { background: #2e8b57; }
+    .estado::after { content: "> 960px: escritorio · 3 columnas"; }
+}

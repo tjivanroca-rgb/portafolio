@@ -1,0 +1,114 @@
+/* Estilos de la práctica "Heladería Rosita" */
+body{
+    margin: 0;
+    font-family: Poppins, 'Segoe UI', sans-serif;
+    background-color: #FFF7F0;
+    color: #3F2A2A;
+}
+
+header{
+    background-color: #DB2777;
+    color: white;
+    text-align: center;
+    padding: 28px 16px;
+}
+
+header h1{margin: 0; font-size: 36px;}
+
+nav{
+    background-color: #9D174D;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+}
+
+.item a{
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 20px;
+}
+
+.item a:hover{background-color: #DB2777;}
+
+main{max-width: 900px; margin: 0 auto; padding: 24px 16px;}
+
+section{
+    background-color: white;
+    border: 1px solid #F5D0E0;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+}
+
+.subtitulo h2{
+    margin-top: 0;
+    color: #DB2777;
+    border-bottom: 3px solid #FBCFE8;
+    padding-bottom: 8px;
+}
+
+section img{max-width: 100%; height: auto; border-radius: 12px;}
+.subtitulo img{display: block; margin: 0 auto;}
+
+table{width: 100%; border: none; border-collapse: collapse;}
+th{background-color: #FCE7F3; color: #9D174D; padding: 10px;}
+td{padding: 10px; text-align: center;}
+th, td{border: 1px solid #F5D0E0;}
+td img{border-radius: 8px;}
+
+ul{line-height: 1.8;}
+
+form p{margin: 0 0 14px;}
+label{font-weight: 600;}
+
+input, select, textarea{
+    width: 100%;
+    max-width: 420px;
+    padding: 8px 10px;
+    border: 1px solid #F5D0E0;
+    border-radius: 8px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+textarea{height: 90px;}
+
+.enviar, .limpiar{display: inline-block; margin-right: 8px;}
+
+button{
+    background-color: #DB2777;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 22px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover{background-color: #9D174D;}
+.limpiar button{background-color: #94A3B8;}
+.limpiar button:hover{background-color: #64748B;}
+
+footer{
+    background-color: #9D174D;
+    color: white;
+    text-align: center;
+    padding: 20px 16px;
+}
+
+footer .subtitulo h2{color: white; border: none; margin: 0 0 8px; padding: 0;}
+footer a{color: #FBCFE8;}
+
+body > p{text-align: center; padding: 14px;}
+body > p a{color: #9D174D; font-weight: 600;}
+
+@media (max-width: 600px){
+    header h1{font-size: 26px;}
+    table{font-size: 13px;}
+}

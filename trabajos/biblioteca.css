@@ -1,0 +1,44 @@
+/* Estilos de la práctica "Biblioteca Universitaria" */
+html{background-color: #E2E8F0;}
+
+body{
+    max-width: 720px;
+    margin: 32px auto;
+    padding: 32px;
+    background-color: white;
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    font-family: Poppins, 'Segoe UI', sans-serif;
+    color: #0F172A;
+    line-height: 1.6;
+}
+
+h1{
+    margin-top: 0;
+    color: #1E3A8A;
+    border-bottom: 4px solid #2563EB;
+    padding-bottom: 10px;
+}
+
+/* el segundo párrafo es el horario: lo resaltamos */
+p:nth-of-type(2){
+    background-color: #EFF6FF;
+    border-left: 4px solid #2563EB;
+    border-radius: 6px;
+    padding: 10px 14px;
+}
+
+img{
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 12px;
+}
+
+hr{border: 0; border-top: 1px solid #CBD5E1; margin: 24px 0;}
+em{color: #1E3A8A; font-weight: 600;}
+
+@media (max-width: 600px){
+    body{margin: 0; border-radius: 0; padding: 20px;}
+}

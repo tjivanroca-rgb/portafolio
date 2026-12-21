@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Proyectos de diseño web de Leandro Romero: HTML, CSS, Bootstrap y diseño responsive.">
+    <meta property="og:title" content="Leandro Romero | Portafolio de desarrollador web">
+    <meta property="og:description" content="Proyectos de diseño web de Leandro Romero: HTML, CSS, Bootstrap y diseño responsive.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tjivanroca-rgb.github.io/portafolio/img/og.png">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <title>Proyectos | Leandro Romero</title>
+    <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="vendor/fonts/poppins.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        // Temas guardados: Navidad (activa por defecto) y modo oscuro (apagado por defecto)
+        try {
+            var raiz = document.documentElement;
+            if (localStorage.getItem('tema') !== 'formal') { raiz.classList.add('navidad'); }
+            if (localStorage.getItem('modo') === 'oscuro') { raiz.classList.add('oscuro'); raiz.setAttribute('data-bs-theme', 'dark'); }
+        } catch (e) { document.documentElement.classList.add('navidad'); }
+    </script>
+</head>
+<body>
+    <div class="aviso solo-navidad"><i class="fa-solid fa-snowflake"></i> <span id="cuentaNavidad">Felices fiestas</span> <i class="fa-solid fa-snowflake"></i></div>
+
+
+    <!-- ENCABEZADO + MENÚ -->
+    <header class="encabezado">
+        <a class="logo" href="index.html">LR | Portafolio</a>
+        <nav class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="index.html#perfil">Perfil</a>
+            <a class="activo" href="proyectos.html">Proyectos</a>
+            <a href="index.html#tecnologias">Tecnologías</a>
+            <a href="index.html#experiencia">Experiencia</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+        <a class="btn btn-warning" href="contacto.html"><i class="fa-solid fa-envelope"></i> Contáctame</a>
+        <button type="button" class="btn btn-outline-light btn-sm" id="botonTema" aria-pressed="true" title="Activar o quitar el tema navideño"><i class="fa-solid fa-snowflake"></i> <span>Quitar Navidad</span></button>
+        <button type="button" class="btn btn-outline-light btn-sm" id="botonOscuro" aria-pressed="false" title="Cambiar entre modo claro y oscuro"><i class="fa-solid fa-moon"></i> <span>Modo oscuro</span></button>
+    </header>
+
+    <div class="container mt-4 mb-4">
+        <div class="row g-4">
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <main class="col-lg-9 contenido">
+
+                <section>
+                    <h1><i class="fa-solid fa-laptop-code"></i>Mis proyectos</h1>
+                    <p>Trabajos que he realizado durante mi formación en diseño web.</p>
+
+                    <div class="filtros mb-2" role="group" aria-label="Filtrar proyectos por tecnología">
+                        <button type="button" class="btn btn-primary btn-sm" data-filtro="todos" aria-pressed="true">Todos</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm" data-filtro="html" aria-pressed="false"><i class="fa-brands fa-html5"></i> HTML</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm" data-filtro="css" aria-pressed="false"><i class="fa-brands fa-css3-alt"></i> CSS</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm" data-filtro="bootstrap" aria-pressed="false"><i class="fa-brands fa-bootstrap"></i> Bootstrap</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm" data-filtro="responsive" aria-pressed="false"><i class="fa-solid fa-mobile-screen"></i> Responsive</button>
+                    </div>
+                    <p class="nota-ejemplo" id="contadorProyectos" aria-live="polite">Mostrando 6 proyectos</p>
+
+                    <div class="row g-4" id="listaProyectos">
+
+                        <div class="col-md-6 col-xl-4" data-tec="html css">
+                            <div class="card tarjeta h-100">
+                                <div class="marco"><div class="marco-barra"><span></span><span></span><span></span><small>tablas_dif.html</small></div><img src="img/proyectos/inscripcion.jpg" class="card-img-top" alt="Captura del proyecto Inscripción de Materias"></div>
+                                <div class="card-body">
+                                    <h2 class="card-title h5">Inscripción de Materias</h2>
+                                    <p class="card-text">Tabla de materias inscritas con colores y estilos propios.</p>
+                                    <p class="tec"><i class="fa-solid fa-code"></i> HTML · CSS</p>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-inscripcion">Ver detalles</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-xl-4" data-tec="html">
+                            <div class="card tarjeta h-100">
+                                <div class="marco"><div class="marco-barra"><span></span><span></span><span></span><small>Practica2.html</small></div><img src="img/proyectos/heladeria.jpg" class="card-img-top" alt="Captura del proyecto Heladería Rosita"></div>
+                                <div class="card-body">
+                                    <h3 class="card-title h5">Heladería Rosita</h3>
+                                    <p class="card-text">Página de una heladería con productos, ofertas y reclamos.</p>
+                                    <p class="tec"><i class="fa-solid fa-code"></i> HTML</p>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-heladeria">Ver detalles</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-xl-4" data-tec="html">
+                            <div class="card tarjeta h-100">
+                                <div class="marco"><div class="marco-barra"><span></span><span></span><span></span><small>biblioteca.html</small></div><img src="img/proyectos/biblioteca.jpg" class="card-img-top" alt="Captura del proyecto Biblioteca Universitaria"></div>
+                                <div class="card-body">
+                                    <h3 class="card-title h5">Biblioteca HTML</h3>
+                                    <p class="card-text">Página de una biblioteca universitaria con horarios y servicios.</p>
+                                    <p class="tec"><i class="fa-solid fa-code"></i> HTML</p>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-biblioteca">Ver detalles</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-xl-4" data-tec="html">
+                            <div class="card tarjeta h-100">
+                                <div class="marco"><div class="marco-barra"><span></span><span></span><span></span><small>restaurante.html</small></div><img src="img/proyectos/restaurante.jpg" class="card-img-top" alt="Captura del proyecto Restaurante Doña Carmen"></div>
+                                <div class="card-body">
+                                    <h3 class="card-title h5">Restaurante Doña Carmen</h3>
+                                    <p class="card-text">Presentación de un restaurante con su menú, horarios y fotografías.</p>
+                                    <p class="tec"><i class="fa-solid fa-code"></i> HTML</p>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-restaurante">Ver detalles</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-xl-4" data-tec="html css responsive">
+                            <div class="card tarjeta h-100">
+                                <div class="marco"><div class="marco-barra"><span></span><span></span><span></span><small>ejerencabezado2.html</small></div><img src="img/proyectos/tarjetas.jpg" class="card-img-top" alt="Captura del proyecto Tarjetas responsive"></div>
+                                <div class="card-body">
+                                    <h3 class="card-title h5">Tarjetas responsive</h3>
+                                    <p class="card-text">Tarjetas que cambian de columnas según la pantalla con @media.</p>
+                                    <p class="tec"><i class="fa-solid fa-code"></i> HTML · CSS · @media</p>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-tarjetas">Ver detalles</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-xl-4" data-tec="html bootstrap responsive">
+                            <div class="card tarjeta h-100">
+                                <div class="marco"><div class="marco-barra"><span></span><span></span><span></span><small>frame4.html</small></div><img src="img/proyectos/galeria.jpg" class="card-img-top" alt="Captura del proyecto Galería de helados con Bootstrap"></div>
+                                <div class="card-body">
+                                    <h3 class="card-title h5">Galería de helados</h3>
+                                    <p class="card-text">Tarjetas, botones e íconos hechos con Bootstrap y Font Awesome.</p>
+                                    <p class="tec"><i class="fa-brands fa-bootstrap"></i> HTML · Bootstrap</p>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal-galeria">Ver detalles</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- BARRA LATERAL -->
+            <aside class="col-lg-3">
+                <div class="lateral-fijo">
+                    <div class="card lateral text-center">
+                        <div class="card-body">
+                            <h2>Sobre mí</h2>
+                            <div class="foto-mini"><img src="img/avatar.svg" alt="Avatar de Leandro"></div>
+                            <p><i class="fa-solid fa-location-dot"></i> Tarija, Bolivia</p>
+                            <p><i class="fa-solid fa-circle-check"></i> Disponible para proyectos</p>
+                            <p><a href="https://github.com/tjivanroca-rgb" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></p>
+                            <p><a href="https://www.linkedin.com/in/ivan-roca-b44153457" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></p>
+                            <a class="btn btn-outline-primary w-100 mt-2" href="CV-Leandro-Romero.pdf" download="CV-Leandro-Romero.pdf"><i class="fa-solid fa-download"></i> Descargar CV</a>
+                        </div>
+                    </div>
+                    <div class="card lateral evaluacion text-center mt-3">
+                        <div class="card-body">
+                            <h2>Evalúa mi proyecto</h2>
+                            <img src="img/qr-evaluacion.png" class="qr" alt="Código QR del formulario de evaluación del proyecto" width="128" height="128">
+                            <p>Responde un breve formulario.</p>
+                            <a class="btn btn-primary btn-sm w-100" href="https://forms.gle/Hbcn6JqfKV2JArrc9" target="_blank" rel="noopener"><i class="fa-solid fa-clipboard-check"></i> Abrir formulario</a>
+                        </div>
+                    </div>
+                    <div class="card lateral indice mt-3">
+                        <div class="card-body">
+                            <h2>Seguir explorando</h2>
+                            <nav class="list-group list-group-flush" aria-label="Otras secciones del portafolio">
+                                <a class="list-group-item list-group-item-action" href="index.html#perfil"><i class="fa-solid fa-user-graduate"></i> Perfil y habilidades</a>
+                                <a class="list-group-item list-group-item-action" href="index.html#tecnologias"><i class="fa-solid fa-gears"></i> Tecnologías</a>
+                                <a class="list-group-item list-group-item-action" href="index.html#experiencia"><i class="fa-solid fa-briefcase"></i> Experiencia</a>
+                                <a class="list-group-item list-group-item-action" href="contacto.html"><i class="fa-solid fa-envelope"></i> Contacto</a>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-lg-4 text-lg-start"><p>© 2026 Leandro Romero · Portafolio profesional</p></div>
+                <div class="col-lg-4"><p><a href="index.html">Inicio</a> · <a href="proyectos.html">Proyectos</a> · <a href="contacto.html">Contacto</a></p></div>
+                <div class="col-lg-4 text-lg-end"><p><a href="mailto:romerorocaleandroivan450@gmail.com"><i class="fa-solid fa-envelope"></i> romerorocaleandroivan450@gmail.com</a></p></div>
+            </div>
+            <p class="felicitacion solo-navidad"><i class="fa-solid fa-tree"></i> Feliz Navidad y próspero Año Nuevo <i class="fa-solid fa-gift"></i></p>
+        </div>
+    </footer>
+
+
+    <!-- Detalle del proyecto: Inscripción de Materias -->
+    <div class="modal fade" id="modal-inscripcion" tabindex="-1" role="dialog" aria-labelledby="titulo-inscripcion" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titulo-inscripcion">Inscripción de Materias</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><div class="marco marco-modal"><div class="marco-barra"><span></span><span></span><span></span><small>tablas_dif.html</small></div><img src="img/proyectos/inscripcion.jpg" class="img-fluid rounded border" alt="Captura de Inscripción de Materias"></div></div>
+                        <div class="col-md-6">
+                            <p>Resumen de inscripción de un estudiante, presentado en una tabla con colores, bordes redondeados y filas alternadas para leer mejor los datos.</p>
+                            <h3 class="h6">Qué incluye</h3>
+                            <ul><li>Tabla con código, materia, grupo, horario y créditos</li><li>Estructura con header, section y footer</li><li>Estilos propios en CSS (colores, bordes y espaciados)</li></ul>
+                            <p class="mb-0"><span class="badge text-bg-primary">HTML</span> <span class="badge text-bg-primary">CSS</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-primary" href="trabajos/tablas_dif.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir proyecto</a>
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detalle del proyecto: Heladería Rosita -->
+    <div class="modal fade" id="modal-heladeria" tabindex="-1" role="dialog" aria-labelledby="titulo-heladeria" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titulo-heladeria">Heladería Rosita</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><div class="marco marco-modal"><div class="marco-barra"><span></span><span></span><span></span><small>Practica2.html</small></div><img src="img/proyectos/heladeria.jpg" class="img-fluid rounded border" alt="Captura de Heladería Rosita"></div></div>
+                        <div class="col-md-6">
+                            <p>Página web de una heladería con menú de navegación y cuatro secciones: Home, Productos, Ofertas y Reclamos.</p>
+                            <h3 class="h6">Qué incluye</h3>
+                            <ul><li>Menú de navegación con enlaces entre secciones</li><li>Tabla, listas e imágenes de los productos</li><li>Formulario de reclamos con campos y lista desplegable</li></ul>
+                            <p class="mb-0"><span class="badge text-bg-primary">HTML</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-primary" href="trabajos/Practica2.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir proyecto</a>
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detalle del proyecto: Biblioteca Universitaria -->
+   <div class="modal fade" id="modal-biblioteca" tabindex="-1" role="dialog" aria-labelledby="titulo-biblioteca" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titulo-biblioteca">Biblioteca Universitaria</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><div class="marco marco-modal"><div class="marco-barra"><span></span><span></span><span></span><small>biblioteca.html</small></div><img src="img/proyectos/biblioteca.jpg" class="img-fluid rounded border" alt="Captura de Biblioteca Universitaria"></div></div>
+                        <div class="col-md-6">
+                            <p>Presentación de una biblioteca universitaria con su descripción, horarios de atención y una frase destacada.</p>
+                            <h3 class="h6">Qué incluye</h3> 
+                            <ul><li>Títulos y párrafos con la información de la biblioteca</li><li>Imagen y línea separadora</li><li>Frase destacada en cursiva</li></ul>
+                            <p class="mb-0"><span class="badge text-bg-primary">HTML</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-primary" href="trabajos/biblioteca.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir proyecto</a>
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detalle del proyecto: Restaurante Doña Carmen -->
+   <div class="modal fade" id="modal-restaurante" tabindex="-1" role="dialog" aria-labelledby="titulo-restaurante" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titulo-restaurante">Restaurante Doña Carmen</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><div class="marco marco-modal"><div class="marco-barra"><span></span><span></span><span></span><small>restaurante.html</small></div><img src="img/proyectos/restaurante.jpg" class="img-fluid rounded border" alt="Captura de Restaurante Doña Carmen"></div></div>
+                        <div class="col-md-6">
+                            <p>Página de un restaurante con mensaje de bienvenida, fotografía, horarios de atención y un menú organizado por días.</p>
+                            <h3 class="h6">Qué incluye</h3>
+                            <ul><li>Menú armado con listas por día</li><li>Imagen del local y líneas separadoras</li><li>Horarios de atención</li></ul>
+                            <p class="mb-0"><span class="badge text-bg-primary">HTML</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-primary" href="trabajos/restaurante.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir proyecto</a>
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detalle del proyecto: Tarjetas responsive -->
+    <div class="modal fade" id="modal-tarjetas" tabindex="-1" role="dialog" aria-labelledby="titulo-tarjetas" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titulo-tarjetas">Tarjetas responsive</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><div class="marco marco-modal"><div class="marco-barra"><span></span><span></span><span></span><small>ejerencabezado2.html</small></div><img src="img/proyectos/tarjetas.jpg" class="img-fluid rounded border" alt="Captura de Tarjetas responsive"></div></div>
+                        <div class="col-md-6">
+                            <p>Ejercicio mobile first con tarjetas de cursos que cambian de cantidad de columnas según el ancho de la pantalla.</p>
+                            <h3 class="h6">Qué incluye</h3>
+                            <ul><li>Reglas @media con min-width de 600px y 960px</li><li>Una columna en celular, dos en tablet y tres en computadora</li><li>Tarjetas con imagen, título y datos del curso</li></ul>
+                            <p class="mb-0"><span class="badge text-bg-primary">HTML</span> <span class="badge text-bg-primary">CSS</span> <span class="badge text-bg-primary">@media</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-primary" href="trabajos/ejerencabezado2.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir proyecto</a>
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detalle del proyecto: Galería de helados -->
+    <div class="modal fade" id="modal-galeria" tabindex="-1" role="dialog" aria-labelledby="titulo-galeria" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="titulo-galeria">Galería de helados</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6"><div class="marco marco-modal"><div class="marco-barra"><span></span><span></span><span></span><small>frame4.html</small></div><img src="img/proyectos/galeria.jpg" class="img-fluid rounded border" alt="Captura de Galería de helados"></div></div>
+                        <div class="col-md-6">
+                            <p>Galería de productos hecha con Bootstrap: tarjetas con sombra, precio, imagen, descripción y botones con íconos.</p>
+                            <h3 class="h6">Qué incluye</h3>
+                            <ul><li>Grilla de Bootstrap (container, row y col-md)</li><li>Tarjetas card con sombra y texto centrado</li><li>Íconos de Font Awesome en las tarjetas y los botones</li></ul>
+                            <p class="mb-0"><span class="badge text-bg-primary">HTML</span> <span class="badge text-bg-primary">Bootstrap</span> <span class="badge text-bg-primary">Font Awesome</span></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-primary" href="trabajos/frame4.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir proyecto</a>
+                    <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
