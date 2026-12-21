@@ -193,17 +193,16 @@
             boton.disabled = true;
             boton.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Enviando...';
 
-            var datos = {
-                nombre: document.getElementById('nombre').value,
-                email: document.getElementById('correo').value,    // FormSubmit lo usa para "responder a"
-                asunto: document.getElementById('asunto').value,
-                mensaje: document.getElementById('mensaje').value,
-                _subject: 'Portafolio: ' + document.getElementById('asunto').value,
-                _template: 'table',
-                _honey: document.getElementById('trampa').value    // campo trampa contra spam
+                        var datos = {
+                access_key: '201893ea-9368-4ef8-b2f2-684081e058ef',
+                name: document.getElementById('nombre').value,
+                email: document.getElementById('correo').value,
+                subject: 'Portafolio: ' + document.getElementById('asunto').value,
+                message: document.getElementById('mensaje').value,
+                botcheck: document.getElementById('trampa').value !== ''
             };
 
-            fetch('https://formsubmit.co/ajax/romerorocaleandroivan450@gmail.com', {
+            fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify(datos)
@@ -211,7 +210,7 @@
             .then(function (respuesta) { return respuesta.json(); })
             .then(function (resultado) {
                 if (resultado.success === true || resultado.success === 'true') {
-                    document.getElementById('nombreEnviado').textContent = datos.nombre;
+                    document.getElementById('nombreEnviado').textContent = datos.name;
                     new bootstrap.Modal(document.getElementById('modalEnviado')).show();   // muestra el cuadro
                     formulario.reset();                                                    // limpia el formulario
                 } else {
